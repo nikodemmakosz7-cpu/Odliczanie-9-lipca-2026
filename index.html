@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odliczanie do 9 lipca 2026</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            text-align: center;
+        }
+
+        h1 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        #timer {
+            display: flex;
+            gap: 20px;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .unit {
+            text-align: center;
+        }
+
+        .unit span {
+            display: block;
+            font-size: 3em;
+            font-weight: bold;
+            color: #28a745; /* Zielony kolor dla liczb */
+        }
+
+        .unit small {
+            font-size: 1em;
+            color: #6c757d;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 Odliczanie do 9 Lipca 2026 🚀</h1>
+
+    <div id="timer">
+        <div class="unit">
+            <span id="days"></span>
+            <small>Dni</small>
+        </div>
+        <div class="unit">
+            <span id="hours"></span>
+            <small>Godzin</small>
+        </div>
+        <div class="unit">
+            <span id="minutes"></span>
+            <small>Minut</small>
+        </div>
+        <div class="unit">
+            <span id="seconds"></span>
+            <small>Sekund</small>
+        </div>
+    </div>
+
+    <script>
+        // Data docelowa: 9 lipca 2026, godzina 00:00:00 (rok, miesiąc - 1, dzień, godzina, minuta, sekunda)
+        const targetDate = new Date(2026, 6, 9, 0, 0, 0).getTime();
+
+        const countdown = setInterval(function() {
+            // Aktualny czas
+            const now = new Date().getTime();
+
+            // Różnica (pozostały czas w milisekundach)
+            const distance = targetDate - now;
+
+            // Obliczenia czasu dla dni, godzin, minut i sekund
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Wyświetlenie wyników w elementach HTML
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+            // Kiedy odliczanie dobiegnie końca (przypadek specjalny)
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("timer").innerHTML = "🎉 CZAS OSIĄGNIĘTY! 🎉";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
